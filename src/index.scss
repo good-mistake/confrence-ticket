@@ -1,0 +1,358 @@
+@import url("https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..900&display=swap");
+body {
+  margin: 0;
+  font-family: "Inconsolata";
+  position: relative;
+  background: url("/assets/images/background-desktop.png");
+  background-size: cover;
+  background-position: center;
+  transition: all 0.3s ease-in-out;
+  &::before {
+    content: "";
+    position: absolute;
+    background: url("/assets/images/pattern-lines.svg");
+    position: fixed;
+    z-index: -1;
+    inset: 0;
+  }
+  &::after {
+    content: "";
+    position: absolute;
+    background-size: min(40%, 420px);
+    background-position: right top;
+    background-image: url("/assets/images/pattern-squiggly-line-top.svg");
+    inset: 0;
+    background-repeat: no-repeat;
+    position: fixed;
+    top: 60px;
+    z-index: -1;
+  }
+}
+
+.App {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  position: relative;
+  padding: 3rem 0;
+  @media (max-width: 558px) {
+    padding: 2rem 0 5rem;
+  }
+  &::before {
+    content: "";
+    position: absolute;
+    background: url("/assets/images/pattern-squiggly-line-bottom-desktop.svg");
+    position: fixed;
+    background-repeat: no-repeat;
+    background-size: min(40%, 720px);
+    background-position: bottom left;
+
+    bottom: 0;
+    z-index: -1;
+    inset: 0;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    width: 55%;
+    @media (max-width: 768px) {
+      width: 80%;
+    }
+    @media (max-width: 558px) {
+      width: 90%;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      p {
+        color: #fff;
+        font-size: 1.5rem;
+        font-weight: bold;
+        margin-left: 1rem;
+      }
+    }
+    h1 {
+      font-size: 3.5rem;
+      color: #fff;
+      text-align: center;
+      @media (max-width: 558px) {
+        font-size: 1.85rem;
+      }
+    }
+    h4 {
+      color: hsla(252, 6%, 83%, 0.808);
+      font-size: 1.25rem;
+      font-weight: 350;
+      text-align: center;
+      @media (max-width: 558px) {
+        font-size: 1.25rem;
+        margin: 0;
+        margin-bottom: 1rem;
+      }
+    }
+  }
+  main {
+    width: 34%;
+    @media (max-width: 768px) {
+      width: 60%;
+    }
+    @media (max-width: 558px) {
+      width: 94%;
+    }
+    .customUpload {
+      width: 100%;
+      > p {
+        display: inline-block;
+        margin-bottom: 1rem;
+        font-size: 1rem;
+        color: hsl(252, 6%, 83%);
+      }
+      > input {
+        display: none;
+      }
+      .uploadButton {
+        cursor: pointer;
+        border: 2px dashed hsla(0, 0%, 100%, 0.253);
+        height: 6rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px;
+        transition: border-color 0.3s;
+        background-color: hsla(0, 0%, 100%, 0.116);
+        > p {
+          display: inline-block;
+          color: hsl(252, 6%, 83%);
+          margin: 0;
+          text-align: center;
+        }
+        &:hover {
+          border-color: #888;
+        }
+
+        > div {
+          background-color: hsla(245, 19%, 35%, 0.295);
+          width: 46px;
+          height: 46px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          margin-bottom: 0.5rem;
+          border-radius: 12px;
+          border: 2px solid hsla(245, 19%, 35%, 0.274);
+        }
+        .logoUpload,
+        .avatar-preview {
+          width: 30px;
+          height: 30px;
+        }
+        .logoUpload {
+          background-color: hsla(245, 19%, 35%, 0.295);
+          padding: 0.4rem 0.6rem;
+          margin-bottom: 0.4rem;
+          border-radius: 12px;
+        }
+      }
+      > span {
+        display: none;
+        &.error {
+          display: block;
+          color: hsl(7, 71%, 60%);
+          margin: 0.7rem 0;
+          font-weight: bold;
+          font-size: 0.85rem;
+        }
+      }
+      h6 {
+        margin: 0;
+        color: hsl(248, 13%, 65%);
+        font-size: 0.75rem;
+        display: flex;
+        margin-top: 0.7rem;
+        align-items: center;
+        span {
+          margin-left: 0.5rem;
+        }
+      }
+    }
+    label {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 1rem;
+      > p {
+        display: inline-block;
+        margin: 0.75rem 0;
+        font-size: 1rem;
+        color: hsl(252, 6%, 83%);
+      }
+      input {
+        padding: 1rem;
+        border-radius: 12px;
+        background-color: rgba(255, 255, 255, 0.11);
+        outline: none;
+        border: 1px solid hsl(252, 6%, 83%);
+        color: #fff;
+        transition: all 0.2s ease-in-out;
+        box-sizing: border-box;
+        width: 100%;
+        @media (max-width: 558px) {
+          background-color: rgba(0, 0, 0, 0);
+        }
+        &:focus {
+          outline: 2px solid hsl(252, 6%, 83%);
+        }
+        &:-internal-autofill-selected {
+          background-color: red !important;
+        }
+      }
+    }
+    button {
+      width: 100%;
+      background-color: hsl(7, 71%, 60%);
+      border: none;
+      border-radius: 12px;
+      padding: 1rem;
+      margin-top: 0.6rem;
+      color: hsl(248, 70%, 10%);
+      font-size: 1rem;
+      font-weight: bold;
+      height: 3.5rem;
+      cursor: pointer;
+    }
+    .error-msg,
+    .error {
+      color: hsl(7, 71%, 60%);
+      margin: 0.5rem 0;
+    }
+    .box {
+      h2 {
+        font-size: 2.4rem;
+        margin-bottom: 1rem;
+        color: hsl(270, 6%, 94%);
+        text-align: center;
+        span {
+          color: transparent;
+          background-clip: text;
+          background-image: linear-gradient(
+            to right,
+            hsl(7, 86%, 67%),
+            hsl(0, 0%, 100%)
+          );
+        }
+      }
+      p {
+        font-size: 1.25rem;
+        color: hsl(245, 15%, 58%);
+        margin: 1.6rem 0;
+        text-align: center;
+        span {
+          color: hsl(7, 88%, 67%);
+        }
+      }
+      .preview {
+        background-image: url(../public/assets/images/pattern-ticket.svg);
+        background-repeat: no-repeat;
+        background-size: contain;
+        aspect-ratio: 530 / 232;
+        backdrop-filter: blur(10px);
+        margin-top: 3rem;
+        padding: 1rem 1.1rem;
+        display: flex;
+        justify-content: space-between;
+        flex-direction: column;
+        .date {
+          width: 80%;
+          position: relative;
+          min-height: 32%;
+          > p {
+            margin: 0;
+            color: hsl(252, 6%, 83%);
+            font-size: 12px;
+            width: auto;
+            text-align: left;
+            position: absolute;
+            left: 18%;
+            @media (max-width: 558px) {
+              font-size: 10px;
+            }
+          }
+          .logo {
+            display: flex;
+            align-items: flex-start;
+            p {
+              margin: 0;
+              color: #fff;
+              font-size: 1.5rem;
+              font-weight: bold;
+              margin-left: 1rem;
+              @media (max-width: 558px) {
+                font-size: 1.2rem;
+              }
+            }
+          }
+        }
+        .nameAndInfo {
+          color: hsl(245, 15%, 58%);
+          font-size: 1.5rem;
+          font-weight: 400;
+          display: flex;
+          @media (max-width: 558px) {
+            font-size: 1rem;
+          }
+          > img {
+            width: 4.25rem;
+            height: 4.25rem;
+            border-radius: 8px;
+            @media (max-width: 558px) {
+              width: 3.25rem;
+              height: 3.25rem;
+            }
+          }
+          > div {
+            margin-left: 1rem;
+            p {
+              margin: 0;
+              text-align: left;
+
+              &:first-child {
+                font-size: 1.75rem;
+                font-weight: 400;
+                color: hsl(252, 6%, 83%);
+                @media (max-width: 558px) {
+                  font-size: 1rem;
+                }
+              }
+              &:nth-child(2) {
+                font-size: 14px;
+                margin: 8px 0;
+                display: flex;
+                align-items: center;
+                color: hsl(253, 17%, 74%);
+                @media (max-width: 558px) {
+                  font-size: 12px;
+                }
+                img {
+                  margin-right: 0.25rem;
+                }
+              }
+              &:last-child {
+                position: absolute;
+                right: 0;
+                bottom: 50%;
+                rotate: 90deg;
+                font-size: 1.5rem;
+                font-weight: 400;
+                color: hsl(245, 15%, 58%);
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
